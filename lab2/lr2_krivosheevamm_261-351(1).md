@@ -197,22 +197,22 @@ erDiagram
 %% ===== Справочные и базовые сущности =====
 CITIES["Города"] {
 int city_id PK
-varchar name UK
+varchar name
 }
 ZONES["Зоны обслуживания"] {
 int zone_id PK
 int city_id FK
-varchar name UK
+varchar name
 }
 DISTRICTS["Районы"] {
 int district_id PK
 int city_id FK
-varchar name UK
+varchar name
 }
 TARIFFS["Тарифы"] {
 int tariff_id PK
-varchar car_class UK
-datetime valid_from UK
+varchar car_class
+datetime valid_from
 decimal base_fare
 decimal per_km
 decimal per_minute
@@ -221,49 +221,49 @@ decimal minimum_fare
 COEFFICIENTS["Коэффициенты"] {
 int coefficient_id PK
 int tariff_id FK "NULL, если глобальный"
-varchar code UK
+varchar code
 decimal value
 }
 SERVICES["Услуги"] {
 int service_id PK
-varchar name UK
+varchar name
 decimal price
 }
 CANCELLATION_REASONS["Причины отмены"] {
 int cancellation_reason_id PK
-varchar code UK
+varchar code
 varchar name
 }
 REFUSAL_REASONS["Причины отказа водителя"] {
 int refusal_reason_id PK
-varchar code UK
+varchar code
 varchar name
 }
 OPERATORS["Операторы"] {
 int operator_id PK
-varchar phone UK
-varchar email UK
+varchar phone
+varchar email
 varchar full_name
 }
 %% ===== Участники и основной процесс =====
 CLIENTS["Клиенты"] {
 int client_id PK
-varchar phone UK
+varchar phone
 varchar first_name
 varchar last_name
 decimal rating
 }
 DRIVERS["Водители"] {
 int driver_id PK
-varchar phone UK
-varchar license_number UK
+varchar phone
+varchar license_number
 decimal rating
 int penalty_points
 }
 CARS["Автомобили"] {
 int car_id PK
 int driver_id FK
-varchar plate_number UK
+varchar plate_number
 varchar model
 varchar car_class
 }
@@ -289,7 +289,7 @@ decimal price_at_order_time
 PAYMENTS["Платежи"] {
 int payment_id PK
 int order_id FK
-varchar provider_tx_id UK
+varchar provider_tx_id
 decimal amount
 varchar status
 }
@@ -322,7 +322,7 @@ int refusal_id PK
 int order_id FK
 int driver_id FK
 int refusal_reason_id FK
-int attempt_num UK
+int attempt_num
 }
 ORDER_CHANGES["Изменения параметров заказа"] {
 int change_id PK
